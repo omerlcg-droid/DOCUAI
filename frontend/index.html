@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DOCUAI | Analizador Inteligente</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-cpu"></i>
+            </div>
+
+            <div>
+                <h4>DOCUAI</h4>
+                <span>Document Intelligence</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">GENERAL</span>
+
+            <a href="#dashboard" class="nav-item active">
+                <i class="bi bi-grid-1x2"></i>
+                Dashboard
+            </a>
+
+            <a href="#analyzer" class="nav-item">
+                <i class="bi bi-file-earmark-text"></i>
+                Analizador
+            </a>
+
+            <a href="#assistant" class="nav-item">
+                <i class="bi bi-chat-square-dots"></i>
+                Asistente IA
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">SISTEMA</span>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Backend conectado</strong>
+                    <small id="serverStatus">Verificando...</small>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot" id="aiStatusDot"></span>
+                <div>
+                    <strong>Google Gemini</strong>
+                    <small id="aiStatus">Verificando...</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="footer-avatar">AI</div>
+            <div>
+                <strong>DOCUAI</strong>
+                <small>Intelligent Workspace</small>
+            </div>
+            <span class="version">v1.0</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <i class="bi bi-chevron-right"></i>
+                <strong>Analizador inteligente</strong>
+            </div>
+
+            <div class="topbar-right">
+                <span class="ai-indicator">
+                    <span class="status-dot"></span>
+                    IA disponible
+                </span>
+                <div class="top-avatar">D</div>
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <div class="page-content">
+
+            <!-- PAGE HEADER -->
+            <section class="page-heading">
+
+                <div>
+                    <span class="eyebrow">INTELLIGENT DOCUMENT ANALYSIS</span>
+
+                    <h1>Analizador de documentos</h1>
+
+                    <p>
+                        Transforma documentos en información útil
+                        mediante inteligencia artificial.
+                    </p>
+                </div>
+
+                <button class="btn btn-outline-custom" id="clearBtn">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Limpiar
+                </button>
+
+            </section>
+
+
+            <!-- STATS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+
+                    <div>
+                        <span>Documento actual</span>
+                        <h3 id="documentName">Sin documento</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="bi bi-text-paragraph"></i>
+                    </div>
+
+                    <div>
+                        <span>Caracteres extraídos</span>
+                        <h3 id="characterCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <div>
+                        <span>Estado del análisis</span>
+                        <h3 id="analysisStatus">Pendiente</h3>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ANALYZER -->
+            <section class="workspace-grid" id="analyzer">
+
+                <!-- DOCUMENT PANEL -->
+                <div class="panel document-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h5>
+                                <i class="bi bi-cloud-arrow-up"></i>
+                                Cargar documento
+                            </h5>
+
+                            <p>Selecciona un archivo para comenzar.</p>
+                        </div>
+
+                        <span class="panel-number">01</span>
+                    </div>
+
+
+                    <!-- UPLOAD AREA -->
+                    <div class="upload-area" id="dropZone">
+
+                        <div class="upload-icon">
+                            <i class="bi bi-file-earmark-arrow-up"></i>
+                        </div>
+
+                        <h6>Arrastra tu documento aquí</h6>
+
+                        <p>O selecciona un archivo desde tu equipo.</p>
+
+                        <button class="btn btn-primary-custom"
+                                id="selectFileBtn">
+                            <i class="bi bi-folder2-open"></i>
+                            Seleccionar archivo
+                        </button>
+
+                        <input type="file"
+                               id="fileInput"
+                               accept=".pdf,.txt,application/pdf,text/plain"
+                               hidden>
+
+                        <div class="upload-formats">
+                            <span>PDF</span>
+                            <span>TXT</span>
+                            <small>Máximo 15 MB</small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- FILE INFO -->
+                    <div class="file-info hidden" id="fileInfo">
+
+                        <div class="file-icon" id="fileIcon">
+                            <i class="bi bi-file-earmark"></i>
+                        </div>
+
+                        <div class="file-details">
+                            <strong id="fileName">documento.pdf</strong>
+                            <small id="fileDetails">0 KB</small>
+                        </div>
+
+                        <button class="icon-button"
+                                id="removeFileBtn"
+                                title="Eliminar documento">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+
+                    </div>
+
+
+                    <!-- UPLOAD ACTION -->
+                    <button class="btn btn-primary-custom w-100 mt-3"
+                            id="uploadBtn" disabled>
+                        <i class="bi bi-cloud-upload"></i>
+                        Procesar documento
+                    </button>
+
+
+                    <div class="progress-container hidden"
+                         id="progressContainer">
+
+                        <div class="progress">
+                            <div class="progress-bar"
+                                 id="progressBar"></div>
+                        </div>
+
+                        <small id="progressText">
+                            Procesando documento...
+                        </small>
+
+                    </div>
+
+
+                    <!-- PREVIEW -->
+                    <div class="preview-section hidden"
+                         id="previewSection">
+
+                        <div class="preview-header">
+                            <h6>
+                                <i class="bi bi-eye"></i>
+                                Vista previa
+                            </h6>
+
+                            <span id="previewCount">0 caracteres</span>
+                        </div>
+
+                        <pre id="documentPreview"></pre>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ANALYSIS PANEL -->
+                <div class="panel analysis-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h5>
+                                <i class="bi bi-stars"></i>
+                                Análisis inteligente
+                            </h5>
+
+                            <p>Resultados generados mediante Gemini.</p>
+                        </div>
+
+                        <span class="panel-number">02</span>
+                    </div>
+
+
+                    <div class="analysis-placeholder"
+                         id="analysisPlaceholder">
+
+                        <div class="placeholder-icon">
+                            <i class="bi bi-brain"></i>
+                        </div>
+
+                        <h6>Esperando documento</h6>
+
+                        <p>
+                            Procesa un documento para generar
+                            su resumen e información relevante.
+                        </p>
+
+                    </div>
+
+
+                    <div class="analysis-results hidden"
+                         id="analysisResults">
+
+                        <!-- SUMMARY -->
+                        <div class="result-block">
+
+                            <div class="result-title">
+                                <i class="bi bi-card-text"></i>
+                                <h6>Resumen del documento</h6>
+                            </div>
+
+                            <div class="result-content markdown-content"
+                                 id="summaryResult"></div>
+
+                        </div>
+
+
+                        <!-- INSIGHTS -->
+                        <div class="result-block">
+
+                            <div class="result-title">
+                                <i class="bi bi-tags"></i>
+                                <h6>Palabras clave</h6>
+                            </div>
+
+                            <div class="keywords-container"
+                                 id="keywordsResult"></div>
+
+                        </div>
+
+
+                        <div class="result-block">
+
+                            <div class="result-title">
+                                <i class="bi bi-lightbulb"></i>
+                                <h6>Conceptos importantes</h6>
+                            </div>
+
+                            <ul class="insight-list"
+                                id="conceptsResult"></ul>
+
+                        </div>
+
+
+                        <div class="result-block">
+
+                            <div class="result-title">
+                                <i class="bi bi-calendar-event"></i>
+                                <h6>Fechas identificadas</h6>
+                            </div>
+
+                            <ul class="insight-list"
+                                id="datesResult"></ul>
+
+                        </div>
+
+
+                        <div class="result-block">
+
+                            <div class="result-title">
+                                <i class="bi bi-person-vcard"></i>
+                                <h6>Nombres identificados</h6>
+                            </div>
+
+                            <ul class="insight-list"
+                                id="namesResult"></ul>
+
+                        </div>
+
+
+                        <div class="result-block">
+
+                            <div class="result-title">
+                                <i class="bi bi-info-circle"></i>
+                                <h6>Datos importantes</h6>
+                            </div>
+
+                            <ul class="insight-list"
+                                id="importantDataResult"></ul>
+
+                        </div>
+
+                    </div>
+
+
+                    <button class="btn btn-primary-custom w-100 mt-3"
+                            id="analyzeBtn" disabled>
+
+                        <i class="bi bi-stars"></i>
+                        Analizar con IA
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHAT -->
+            <section class="panel chat-panel" id="assistant">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h5>
+                            <i class="bi bi-chat-dots"></i>
+                            Asistente documental
+                        </h5>
+
+                        <p>Realiza preguntas sobre el documento cargado.</p>
+                    </div>
+
+                    <span class="ai-badge">
+                        <i class="bi bi-stars"></i>
+                        Gemini AI
+                    </span>
+
+                </div>
+
+
+                <div class="chat-container" id="chatContainer">
+
+                    <div class="welcome-message">
+
+                        <div class="chat-avatar">
+                            <i class="bi bi-robot"></i>
+                        </div>
+
+                        <div class="chat-bubble">
+
+                            <strong>¡Hola! Soy DOCUAI.</strong>
+
+                            <p>
+                                Carga y procesa un documento para
+                                comenzar a responder tus preguntas.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <form class="chat-form" id="chatForm">
+
+                    <input type="text"
+                           id="questionInput"
+                           placeholder="Escribe una pregunta sobre el documento..."
+                           autocomplete="off"
+                           disabled>
+
+                    <button type="submit"
+                            id="sendQuestionBtn"
+                            disabled>
+
+                        <i class="bi bi-send-fill"></i>
+
+                    </button>
+
+                </form>
+
+                <small class="chat-disclaimer">
+                    Las respuestas se generan utilizando el contenido
+                    del documento. Verifica la información importante.
+                </small>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+
+                <span>© 2026 DOCUAI · Analizador Inteligente de Documentos</span>
+
+                <span>
+                    <i class="bi bi-cpu"></i>
+                    Powered by Google Gemini
+                </span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- NOTIFICATIONS -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+    <div class="toast" id="notificationToast" role="status">
+
+        <div class="toast-header">
+            <strong class="me-auto" id="toastTitle">DOCUAI</strong>
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="toast"></button>
+        </div>
+
+        <div class="toast-body" id="toastMessage"></div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
