@@ -3,7 +3,7 @@
    DOCUAI - APPLICATION
    ========================================== */
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://docuai-aag4.onrender.com";
 
 const MAX_FILE_SIZE = 15 * 1024 * 1024;
 const MAX_ANALYSIS_LENGTH = 30000;
